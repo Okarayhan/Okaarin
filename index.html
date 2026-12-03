@@ -26,7 +26,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261203" />
   </head>
   <body>
     <!-- Hiasan lembut: kelopak bunga & hati kecil melayang pelan -->
@@ -1141,14 +1141,22 @@
 
             <!-- AREA STRIP (BAWAH / KANAN) -->
             <div class="pb-strip-col">
+              <!-- Pilihan Variasi Strip (4 Strip Utama vs 3 Strip) -->
+              <div class="pb-template-row" role="group" aria-label="Pilih variasi photostrip">
+                <button type="button" class="pb-chip is-active" data-pb-template="classic4">4 Strip (Utama)</button>
+                <button type="button" class="pb-chip" data-pb-template="love3">3 Strip · Your Love</button>
+                <button type="button" class="pb-chip" data-pb-template="varsity3">3 Strip · Varsity</button>
+                <button type="button" class="pb-chip" data-pb-template="pixel3">3 Strip · 16-Bit</button>
+              </div>
+
               <div class="pb-strip-scroll">
-                <div id="pb-strip-paper" class="pb-strip-paper">
-                  <div class="pb-strip-top">
+                <div id="pb-strip-paper" class="pb-strip-paper" data-pb-template="classic4">
+                  <div id="pb-strip-top" class="pb-strip-top">
                     <span class="pb-strip-code">22 . 10</span>
                     <span class="pb-strip-dot" aria-hidden="true"></span>
                   </div>
                   <div id="pb-frames" class="pb-frames" role="list" aria-label="Bingkai foto strip"></div>
-                  <div class="pb-strip-footer">
+                  <div id="pb-strip-footer" class="pb-strip-footer">
                     <div class="pb-brand-wordmark">Okarin Photobooth</div>
                   </div>
                 </div>
@@ -1761,6 +1769,6 @@
     <!-- Toast lembut untuk menu yang belum aktif -->
     <div id="panel-toast" class="panel-toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261203"></script>
   </body>
 </html>

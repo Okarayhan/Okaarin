@@ -464,14 +464,12 @@ const TANGKAP_PUJIAN = [
   {
     min: 40,
     judul: "Jago banget pacal akuu! 💖",
-    pesan:
-      "Semua hatiku udah kamu tangkap sayangg, hebat bangett kamu.",
+    pesan: "Semua hatiku udah kamu tangkap sayangg, hebat bangett kamu.",
   },
   {
     min: 20,
     judul: "Hebat cekalii! 💗",
-    pesan:
-      "hebat cekalii pacall aku mainnya.",
+    pesan: "hebat cekalii pacall aku mainnya.",
   },
   {
     min: 0,
@@ -487,11 +485,83 @@ const TANGKAP_PUJIAN = [
 const PB_JUMLAH = 4;
 const PB_KETERANGAN = "Wah Okaa & Tugek";
 const PB_WARNA_STRIP = [
-  { id: "krem", nama: "Putih", bg: "#F7FAFC", text: "#1E2C3A", muted: "#687D90", border: "#D6E4F0", accent: "#4B6E8A", dot: "rgba(75, 110, 138, 0.1)" },
-  { id: "biru", nama: "Soft Blue", bg: "#E3EFF7", text: "#1E2C3A", muted: "#526577", border: "#B9D5E8", accent: "#4B6E8A", dot: "rgba(75, 110, 138, 0.12)" },
-  { id: "lavender", nama: "Lavender", bg: "#f2eef8", text: "#3d3352", muted: "#7c7094", border: "#ded5ec", accent: "#7d63ad", dot: "rgba(125, 99, 173, 0.1)" },
-  { id: "mint", nama: "Mint", bg: "#edf6f1", text: "#2b473b", muted: "#628274", border: "#d2e6db", accent: "#3e8567", dot: "rgba(62, 133, 103, 0.1)" },
-  { id: "hitam", nama: "Film", bg: "#161210", text: "#ffffff", muted: "#ffffff", border: "#332822", accent: "#ffffff", dot: "rgba(232, 150, 67, 0.08)" },
+  {
+    id: "krem",
+    nama: "Putih",
+    bg: "#F7FAFC",
+    text: "#1E2C3A",
+    muted: "#687D90",
+    border: "#D6E4F0",
+    accent: "#4B6E8A",
+    dot: "rgba(75, 110, 138, 0.1)",
+  },
+  {
+    id: "biru",
+    nama: "Soft Blue",
+    bg: "#E3EFF7",
+    text: "#1E2C3A",
+    muted: "#526577",
+    border: "#B9D5E8",
+    accent: "#4B6E8A",
+    dot: "rgba(75, 110, 138, 0.12)",
+  },
+  {
+    id: "lavender",
+    nama: "Lavender",
+    bg: "#f2eef8",
+    text: "#3d3352",
+    muted: "#7c7094",
+    border: "#ded5ec",
+    accent: "#7d63ad",
+    dot: "rgba(125, 99, 173, 0.1)",
+  },
+  {
+    id: "mint",
+    nama: "Mint",
+    bg: "#edf6f1",
+    text: "#2b473b",
+    muted: "#628274",
+    border: "#d2e6db",
+    accent: "#3e8567",
+    dot: "rgba(62, 133, 103, 0.1)",
+  },
+  {
+    id: "hitam",
+    nama: "Film",
+    bg: "#161210",
+    text: "#ffffff",
+    muted: "#ffffff",
+    border: "#332822",
+    accent: "#ffffff",
+    dot: "rgba(232, 150, 67, 0.08)",
+  },
+];
+
+const PB_LOVE_COLORS = [
+  {
+    id: "blue",
+    nama: "Steel Blue",
+    stops: ["#4b7399", "#243e59", "#16283b"],
+    chipBg: "linear-gradient(135deg, #4b7399, #16283b)",
+  },
+  {
+    id: "dark",
+    nama: "Obsidian Dark",
+    stops: ["#2b2b2e", "#18181a", "#0f0f11"],
+    chipBg: "linear-gradient(135deg, #2b2b2e, #0f0f11)",
+  },
+  {
+    id: "burgundy",
+    nama: "Deep Burgundy",
+    stops: ["#6b1d18", "#3d100d", "#210706"],
+    chipBg: "linear-gradient(135deg, #6b1d18, #210706)",
+  },
+  {
+    id: "aurora",
+    nama: "Aurora Glow",
+    stops: ["#1b1b22", "#1b1b22", "#1b1b22"],
+    chipBg: "radial-gradient(circle at 30% 30%, #ff70a6, #5cc8ff 60%, #1b1b22)",
+  },
 ];
 
 /**
@@ -1314,7 +1384,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   function loadCoinState() {
     try {
       const savedCoins = parseInt(localStorage.getItem(COIN_STORAGE_KEY), 10);
-      userCoins = Number.isFinite(savedCoins) && savedCoins >= 0 ? savedCoins : 0;
+      userCoins =
+        Number.isFinite(savedCoins) && savedCoins >= 0 ? savedCoins : 0;
       photoboothUnlocked = localStorage.getItem(PB_UNLOCK_STORAGE_KEY) === "1";
     } catch (_) {
       userCoins = 0;
@@ -1358,7 +1429,9 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     if (!photoboothPanelCard) return;
     const badgeWrap = photoboothPanelCard.querySelector(".panel-card-top");
     const descEl = photoboothPanelCard.querySelector(".panel-card-desc");
-    let lockBadge = photoboothPanelCard.querySelector(".panel-card-badge--lock");
+    let lockBadge = photoboothPanelCard.querySelector(
+      ".panel-card-badge--lock",
+    );
 
     if (photoboothUnlocked) {
       if (lockBadge) lockBadge.remove();
@@ -1369,7 +1442,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         lockBadge.className = "panel-card-badge panel-card-badge--lock";
         badgeWrap.appendChild(lockBadge);
       }
-      if (lockBadge) lockBadge.textContent = `🔒 ${PHOTOBOOTH_UNLOCK_COST} Koin`;
+      if (lockBadge)
+        lockBadge.textContent = `🔒 ${PHOTOBOOTH_UNLOCK_COST} Koin`;
       if (descEl) {
         descEl.textContent = `Kumpulkan ${PHOTOBOOTH_UNLOCK_COST} koin dari Games untuk membukanya`;
       }
@@ -1379,7 +1453,10 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   function openPbUnlockModal() {
     if (!pbUnlockModal) return;
     const enough = userCoins >= PHOTOBOOTH_UNLOCK_COST;
-    const pct = Math.min(100, Math.round((userCoins / PHOTOBOOTH_UNLOCK_COST) * 100));
+    const pct = Math.min(
+      100,
+      Math.round((userCoins / PHOTOBOOTH_UNLOCK_COST) * 100),
+    );
 
     pbUnlockStatus.textContent = `Koin kamu: ${userCoins} / ${PHOTOBOOTH_UNLOCK_COST} 🪙`;
     pbUnlockFill.style.width = `${pct}%`;
@@ -1428,8 +1505,10 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       }
     });
   }
-  if (pbUnlockCancelBtn) pbUnlockCancelBtn.addEventListener("click", closePbUnlockModal);
-  if (pbUnlockBackdrop) pbUnlockBackdrop.addEventListener("click", closePbUnlockModal);
+  if (pbUnlockCancelBtn)
+    pbUnlockCancelBtn.addEventListener("click", closePbUnlockModal);
+  if (pbUnlockBackdrop)
+    pbUnlockBackdrop.addEventListener("click", closePbUnlockModal);
 
   loadCoinState();
 
@@ -2882,10 +2961,7 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     for (let i = 0; i < BOLA_PESAN.length; i++) {
       if (!bolaFound.has(i)) unfound.push(i);
     }
-    const pool =
-      unfound.length > 0
-        ? unfound
-        : BOLA_PESAN.map((_, idx) => idx);
+    const pool = unfound.length > 0 ? unfound : BOLA_PESAN.map((_, idx) => idx);
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
@@ -2931,27 +3007,33 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
   function closeBolaBonusModal() {
     bolaBonus.classList.remove("is-open");
-    window.setTimeout(() => {
-      bolaBonus.hidden = true;
-      bolaBonusHearts.innerHTML = "";
-    }, prefersReducedMotion ? 40 : 300);
+    window.setTimeout(
+      () => {
+        bolaBonus.hidden = true;
+        bolaBonusHearts.innerHTML = "";
+      },
+      prefersReducedMotion ? 40 : 300,
+    );
   }
 
   function closeBolaOverlay({ spinAgain = false } = {}) {
     bolaOverlay.classList.remove("is-visible");
-    window.setTimeout(() => {
-      bolaOverlay.hidden = true;
-      bolaFocusBall.classList.remove("is-open");
-      bolaOverlayActions.classList.remove("is-shown");
-      bolaDropBall.classList.remove("is-dropping");
+    window.setTimeout(
+      () => {
+        bolaOverlay.hidden = true;
+        bolaFocusBall.classList.remove("is-open");
+        bolaOverlayActions.classList.remove("is-shown");
+        bolaDropBall.classList.remove("is-dropping");
 
-      if (spinAgain) {
-        spinBolaMachine();
-      } else if (pendingBolaBonus) {
-        pendingBolaBonus = false;
-        openBolaBonusModal();
-      }
-    }, prefersReducedMotion ? 40 : 280);
+        if (spinAgain) {
+          spinBolaMachine();
+        } else if (pendingBolaBonus) {
+          pendingBolaBonus = false;
+          openBolaBonusModal();
+        }
+      },
+      prefersReducedMotion ? 40 : 280,
+    );
   }
 
   function spinBolaMachine() {
@@ -3077,9 +3159,12 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
   function closeBolaSheet() {
     bolaSheet.classList.remove("is-open");
-    window.setTimeout(() => {
-      bolaSheet.hidden = true;
-    }, prefersReducedMotion ? 40 : 280);
+    window.setTimeout(
+      () => {
+        bolaSheet.hidden = true;
+      },
+      prefersReducedMotion ? 40 : 280,
+    );
   }
 
   function enterBolaScreen() {
@@ -3164,15 +3249,23 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   const tangkapPauseOverlay = document.getElementById("tangkap-pause-overlay");
   const tangkapResumeBtn = document.getElementById("tangkap-resume-btn");
   const tangkapQuitBtn = document.getElementById("tangkap-quit-btn");
-  const tangkapFallbackNote = document.getElementById("tangkap-sprite-fallback-note");
+  const tangkapFallbackNote = document.getElementById(
+    "tangkap-sprite-fallback-note",
+  );
 
   const tangkapResult = document.getElementById("tangkap-result");
-  const tangkapResultBackdrop = document.getElementById("tangkap-result-backdrop");
+  const tangkapResultBackdrop = document.getElementById(
+    "tangkap-result-backdrop",
+  );
   const tangkapResultHearts = document.getElementById("tangkap-result-hearts");
   const tangkapResultTitle = document.getElementById("tangkap-result-title");
   const tangkapResultMeta = document.getElementById("tangkap-result-meta");
-  const tangkapResultRecordBadge = document.getElementById("tangkap-result-record-badge");
-  const tangkapResultMessage = document.getElementById("tangkap-result-message");
+  const tangkapResultRecordBadge = document.getElementById(
+    "tangkap-result-record-badge",
+  );
+  const tangkapResultMessage = document.getElementById(
+    "tangkap-result-message",
+  );
   const tangkapReplayBtn = document.getElementById("tangkap-replay-btn");
   const tangkapGamesBtn = document.getElementById("tangkap-games-btn");
   const tangkapPanelBtn = document.getElementById("tangkap-panel-btn");
@@ -3231,9 +3324,10 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
     // Skala ukuran pemain adaptif (14-16% lebar layar)
     const baseW = Math.max(44, Math.floor(cWidth * 0.15));
-    const aspect = (TANGKAP_FRAME && TANGKAP_FRAME.tinggi && TANGKAP_FRAME.lebar)
-      ? TANGKAP_FRAME.tinggi / TANGKAP_FRAME.lebar
-      : 1.33;
+    const aspect =
+      TANGKAP_FRAME && TANGKAP_FRAME.tinggi && TANGKAP_FRAME.lebar
+        ? TANGKAP_FRAME.tinggi / TANGKAP_FRAME.lebar
+        : 1.33;
     player.w = baseW;
     player.h = Math.floor(baseW * aspect);
     player.y = cHeight - player.h - 18;
@@ -3285,7 +3379,9 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   }
 
   function renderTangkapLives() {
-    const heartSpans = tangkapLivesContainer.querySelectorAll(".tangkap-heart-icon");
+    const heartSpans = tangkapLivesContainer.querySelectorAll(
+      ".tangkap-heart-icon",
+    );
     heartSpans.forEach((span, idx) => {
       if (idx < tangkapLives) {
         span.classList.remove("is-empty");
@@ -3391,8 +3487,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       span.className = "victory-heart";
       span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
       span.style.left = Math.random() * 100 + "%";
-      span.style.animationDelay = (Math.random() * 2) + "s";
-      span.style.fontSize = (0.9 + Math.random() * 0.8) + "rem";
+      span.style.animationDelay = Math.random() * 2 + "s";
+      span.style.fontSize = 0.9 + Math.random() * 0.8 + "rem";
       tangkapResultHearts.appendChild(span);
     }
     // Hapus otomatis setelah beberapa detik
@@ -3458,7 +3554,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         type = "gold";
       }
 
-      const fallSpeed = (160 + (tangkapElapsed / 45) * 110) * (0.88 + Math.random() * 0.25);
+      const fallSpeed =
+        (160 + (tangkapElapsed / 45) * 110) * (0.88 + Math.random() * 0.25);
       const size = type === "gold" ? 36 : 32;
 
       fallingItems.push({
@@ -3484,8 +3581,11 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       // Tabrakan dengan bagian atas karakter (hitbox ramah)
       const hitMargin = 8;
       const itRadius = it.size * 0.65;
-      const isOverlapX = it.x + itRadius >= pLeft - hitMargin && it.x - itRadius <= pRight + hitMargin;
-      const isOverlapY = it.y + itRadius >= pTop && it.y - itRadius <= pTop + player.h * 0.45;
+      const isOverlapX =
+        it.x + itRadius >= pLeft - hitMargin &&
+        it.x - itRadius <= pRight + hitMargin;
+      const isOverlapY =
+        it.y + itRadius >= pTop && it.y - itRadius <= pTop + player.h * 0.45;
 
       if (isOverlapX && isOverlapY) {
         // Tertangkap!
@@ -3493,16 +3593,34 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         if (it.type === "pink") {
           tangkapScore += 1;
           tangkapCaughtCount++;
-          floatingTexts.push({ x: it.x, y: it.y, text: "+1", color: "#c85d79", opacity: 1 });
+          floatingTexts.push({
+            x: it.x,
+            y: it.y,
+            text: "+1",
+            color: "#c85d79",
+            opacity: 1,
+          });
         } else if (it.type === "gold") {
           tangkapScore += 5;
           tangkapCaughtCount++;
-          floatingTexts.push({ x: it.x, y: it.y, text: "+5 ✨", color: "#d4972c", opacity: 1 });
+          floatingTexts.push({
+            x: it.x,
+            y: it.y,
+            text: "+5 ✨",
+            color: "#d4972c",
+            opacity: 1,
+          });
         } else if (it.type === "broken") {
           tangkapLives = Math.max(0, tangkapLives - 1);
           renderTangkapLives();
           screenShakeTimer = 0.25;
-          floatingTexts.push({ x: it.x, y: it.y, text: "-1 💔", color: "#6b4f4f", opacity: 1 });
+          floatingTexts.push({
+            x: it.x,
+            y: it.y,
+            text: "-1 💔",
+            color: "#6b4f4f",
+            opacity: 1,
+          });
           if (tangkapLives <= 0) {
             endTangkapGame();
             return;
@@ -3574,7 +3692,15 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     // Bayangan pemain di lantai
     tctx.fillStyle = "rgba(169, 95, 106, 0.18)";
     tctx.beginPath();
-    tctx.ellipse(player.x, player.y + player.h - 2, player.w * 0.42, 5, 0, 0, Math.PI * 2);
+    tctx.ellipse(
+      player.x,
+      player.y + player.h - 2,
+      player.w * 0.42,
+      5,
+      0,
+      0,
+      Math.PI * 2,
+    );
     tctx.fill();
 
     // Gambar Pemain (Sprite atau Fallback Kotak Pixel)
@@ -3588,7 +3714,7 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         -player.w / 2,
         -player.h,
         player.w,
-        player.h
+        player.h,
       );
     } else {
       // Fallback karakter kotak pixel sederhana romantis
@@ -3728,7 +3854,10 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       if (!tangkapCanvas) return;
       const rect = tangkapCanvas.getBoundingClientRect();
       const x = clientX - rect.left;
-      player.targetX = Math.max(player.w / 2, Math.min(cWidth - player.w / 2, x));
+      player.targetX = Math.max(
+        player.w / 2,
+        Math.min(cWidth - player.w / 2, x),
+      );
     }
 
     // Touch events (non-passive agar preventDefault bekerja cegah scroll & zoom Safari)
@@ -3741,7 +3870,7 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
           setTargetFromClientX(e.touches[0].clientX);
         }
       },
-      { passive: false }
+      { passive: false },
     );
 
     tangkapCanvas.addEventListener(
@@ -3753,7 +3882,7 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
           setTargetFromClientX(e.touches[0].clientX);
         }
       },
-      { passive: false }
+      { passive: false },
     );
 
     // Mouse drag support untuk testing di browser PC
@@ -3775,7 +3904,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
     // Keyboard support (ArrowLeft, ArrowRight, A, D)
     window.addEventListener("keydown", (e) => {
-      if (currentScreen !== "tangkap" || !tangkapRunning || tangkapPaused) return;
+      if (currentScreen !== "tangkap" || !tangkapRunning || tangkapPaused)
+        return;
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
         keyState.left = true;
       }
@@ -3795,7 +3925,12 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
     // Jeda otomatis jika tab/aplikasi tidak aktif (hanya saat game aktif berjalan)
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && tangkapRunning && !tangkapPaused && currentScreen === "tangkap") {
+      if (
+        document.hidden &&
+        tangkapRunning &&
+        !tangkapPaused &&
+        currentScreen === "tangkap"
+      ) {
         pauseTangkapGame();
       }
     });
@@ -3898,6 +4033,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   let pbSelectedIndex = 0;
   let pbPhotos = Array(PB_JUMLAH).fill(null);
   let pbActiveColor = PB_WARNA_STRIP[0];
+  let pbLoveColor = PB_LOVE_COLORS[0];
+  let pbTemplate = "classic4"; // 'classic4' (utama) | 'love3' | 'varsity3' | 'pixel3'
   let pbIsCapturing = false;
   let pbCountdownTimer = null;
   let pbUndoSnapshot = null;
@@ -3916,6 +4053,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   const pbRetakeHint = document.getElementById("pb-retake-hint");
   const pbShutterBtn = document.getElementById("pb-shutter-btn");
   const pbStripPaper = document.getElementById("pb-strip-paper");
+  const pbStripTop = document.getElementById("pb-strip-top");
+  const pbStripFooter = document.getElementById("pb-strip-footer");
   const pbFramesEl = document.getElementById("pb-frames");
   const pbCaptionInput = document.getElementById("pb-caption-input");
   const pbStripDateEl = document.getElementById("pb-strip-date");
@@ -3942,8 +4081,18 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       }).format(date);
     } catch (_) {
       const bulan = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
       ];
       return `${date.getDate()} ${bulan[date.getMonth()]} ${date.getFullYear()}`;
     }
@@ -3980,7 +4129,10 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   }
 
   async function startPhotoboothCamera(facing = pbFacingMode) {
-    if (!window.isSecureContext && !["localhost", "127.0.0.1"].includes(location.hostname)) {
+    if (
+      !window.isSecureContext &&
+      !["localhost", "127.0.0.1"].includes(location.hostname)
+    ) {
       pbPermText.textContent =
         "Kamera membutuhkan koneksi aman (HTTPS). Kamu tetap bisa pakai tombol 'Pilih / ambil foto' di bawah ya 🤍";
       pbEnableCamBtn.hidden = true;
@@ -3997,7 +4149,9 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     // Hentikan stream lama sebelum menyalakan yang baru
     if (pbStream) {
       pbStream.getTracks().forEach((t) => {
-        try { t.stop(); } catch (_) {}
+        try {
+          t.stop();
+        } catch (_) {}
       });
       pbStream = null;
     }
@@ -4035,13 +4189,24 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     } catch (err) {
       let msg =
         "Kamera tidak bisa dibuka saat ini. Kamu tetap bisa memilih foto lewat tombol di bawah 🤍";
-      if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
+      if (
+        err &&
+        (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")
+      ) {
         msg =
           "Izin kamera ditolak. Aktifkan lewat Pengaturan > Safari > Kamera, lalu muat ulang halaman ini.";
-      } else if (err && (err.name === "NotFoundError" || err.name === "DevicesNotFoundError")) {
-        msg = "Kamera tidak ditemukan di perangkat ini. Gunakan 'Pilih / ambil foto' di bawah ya 🤍";
-      } else if (err && (err.name === "NotReadableError" || err.name === "TrackStartError")) {
-        msg = "Kamera sedang dipakai oleh aplikasi lain. Tutup aplikasi tersebut lalu coba lagi ya.";
+      } else if (
+        err &&
+        (err.name === "NotFoundError" || err.name === "DevicesNotFoundError")
+      ) {
+        msg =
+          "Kamera tidak ditemukan di perangkat ini. Gunakan 'Pilih / ambil foto' di bawah ya 🤍";
+      } else if (
+        err &&
+        (err.name === "NotReadableError" || err.name === "TrackStartError")
+      ) {
+        msg =
+          "Kamera sedang dipakai oleh aplikasi lain. Tutup aplikasi tersebut lalu coba lagi ya.";
       }
       pbPermText.textContent = msg;
       pbPermCard.hidden = false;
@@ -4055,7 +4220,9 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
     if (filterName === "bw") {
       for (let i = 0; i < data.length; i += 4) {
-        const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+        const lum = Math.round(
+          0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2],
+        );
         data[i] = lum;
         data[i + 1] = lum;
         data[i + 2] = lum;
@@ -4066,8 +4233,14 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         const g = data[i + 1];
         const b = data[i + 2];
         data[i] = Math.min(255, Math.round(r * 0.393 + g * 0.769 + b * 0.189));
-        data[i + 1] = Math.min(255, Math.round(r * 0.349 + g * 0.686 + b * 0.168));
-        data[i + 2] = Math.min(255, Math.round(r * 0.272 + g * 0.534 + b * 0.131));
+        data[i + 1] = Math.min(
+          255,
+          Math.round(r * 0.349 + g * 0.686 + b * 0.168),
+        );
+        data[i + 2] = Math.min(
+          255,
+          Math.round(r * 0.272 + g * 0.534 + b * 0.131),
+        );
       }
     }
 
@@ -4077,7 +4250,10 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   function captureSourceToDataUrl(source, srcW, srcH, shouldMirror) {
     const targetRatio = 4 / 3;
     const srcRatio = srcW / srcH;
-    let sx = 0, sy = 0, sw = srcW, sh = srcH;
+    let sx = 0,
+      sy = 0,
+      sw = srcW,
+      sh = srcH;
 
     if (srcRatio > targetRatio) {
       sw = srcH * targetRatio;
@@ -4117,10 +4293,15 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     });
   }
 
+  function getActivePbCount() {
+    return pbTemplate === "classic4" ? PB_JUMLAH : 3;
+  }
+
   function insertCapturedPhoto(dataUrl) {
+    const activeCount = getActivePbCount();
     let targetIdx = pbSelectedIndex;
-    if (targetIdx === null || targetIdx < 0 || targetIdx >= PB_JUMLAH) {
-      const firstEmpty = pbPhotos.findIndex((p) => !p);
+    if (targetIdx === null || targetIdx < 0 || targetIdx >= activeCount) {
+      const firstEmpty = pbPhotos.slice(0, activeCount).findIndex((p) => !p);
       targetIdx = firstEmpty !== -1 ? firstEmpty : 0;
     }
 
@@ -4128,8 +4309,9 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     pbShutterBtn.classList.remove("is-highlighted");
 
     // Pilih bingkai kosong berikutnya; jika semua penuh, null
-    const nextEmpty = pbPhotos.findIndex((p, idx) => !p && idx > targetIdx);
-    const anyEmpty = nextEmpty !== -1 ? nextEmpty : pbPhotos.findIndex((p) => !p);
+    const slice = pbPhotos.slice(0, activeCount);
+    const nextEmpty = slice.findIndex((p, idx) => !p && idx > targetIdx);
+    const anyEmpty = nextEmpty !== -1 ? nextEmpty : slice.findIndex((p) => !p);
     pbSelectedIndex = anyEmpty !== -1 ? anyEmpty : null;
 
     renderPbFrames();
@@ -4204,10 +4386,88 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     }, 260);
   }
 
-  function renderPbFrames() {
-    pbFramesEl.innerHTML = "";
+  function updatePbTemplateChrome() {
+    if (!pbStripPaper || !pbStripTop || !pbStripFooter) return;
+    pbStripPaper.setAttribute("data-pb-template", pbTemplate);
+    pbStripPaper.setAttribute("data-pb-love-color", pbLoveColor.id);
+    pbColorsEl.hidden = pbTemplate !== "classic4" && pbTemplate !== "love3";
+    renderPbColorChips();
 
-    for (let i = 0; i < PB_JUMLAH; i++) {
+    if (pbTemplate === "classic4") {
+      pbStripTop.hidden = false;
+      pbStripTop.className = "pb-strip-top";
+      pbStripTop.innerHTML = `
+        <span class="pb-strip-code">22 . 10</span>
+        <span class="pb-strip-dot" aria-hidden="true"></span>
+      `;
+      pbStripFooter.className = "pb-strip-footer";
+      pbStripFooter.innerHTML = `<div class="pb-brand-wordmark">Okarin Photobooth</div>`;
+    } else if (pbTemplate === "love3") {
+      pbStripTop.hidden = false;
+      pbStripTop.className = "pb-love-aurora";
+      pbStripTop.innerHTML = "";
+      pbStripFooter.className = "pb-strip-footer";
+      pbStripFooter.innerHTML = `
+        <div class="pb-love-footer">
+          <div class="pb-love-device-row">
+            <span>iPhone</span>
+            <span aria-hidden="true">♡</span>
+          </div>
+          <div>
+            <p class="pb-love-song-title">Your Love</p>
+            <p class="pb-love-song-artist">Wah Okaa &amp; Tugek</p>
+          </div>
+          <div class="pb-love-bar" aria-hidden="true">
+            <div class="pb-love-bar-fill"></div>
+          </div>
+          <div class="pb-love-time-row" aria-hidden="true">
+            <span>0:50</span><span>-2:14</span>
+          </div>
+          <div class="pb-love-controls" aria-hidden="true">
+            <span>⏮</span><span>❚❚</span><span>⏭</span>
+          </div>
+          <div class="pb-love-vol-row" aria-hidden="true">
+            <span>🔈</span><div class="pb-love-vol-bar"></div><span>🔊</span>
+          </div>
+          <div class="pb-love-watermark">okarin photobooth</div>
+        </div>
+      `;
+    } else if (pbTemplate === "varsity3") {
+      pbStripTop.hidden = false;
+      pbStripTop.className = "pb-strip-top";
+      pbStripTop.innerHTML = `<div class="pb-varsity-lines" aria-hidden="true"></div>`;
+      pbStripFooter.className = "pb-strip-footer";
+      pbStripFooter.innerHTML = `
+        <div class="pb-varsity-lines" aria-hidden="true"></div>
+        <div class="pb-varsity-footer">
+          <div class="pb-varsity-brand">
+            <span class="pb-varsity-num">1</span>
+            <div class="pb-varsity-text">
+              <span>OKARIN</span>
+              <span>COURT</span>
+              <span class="pb-varsity-sub">VARSITY EDITION • 2026</span>
+            </div>
+          </div>
+          <span class="pb-varsity-ball" aria-hidden="true">🏀</span>
+        </div>
+      `;
+    } else if (pbTemplate === "pixel3") {
+      pbStripTop.hidden = true;
+      pbStripFooter.className = "pb-strip-footer";
+      pbStripFooter.innerHTML = `<img src="assets/strip-16bit.png" class="pb-pixel-overlay" alt="" aria-hidden="true" />`;
+    }
+  }
+
+  function renderPbFrames() {
+    updatePbTemplateChrome();
+    pbFramesEl.innerHTML = "";
+    const activeCount = getActivePbCount();
+    if (pbSelectedIndex !== null && pbSelectedIndex >= activeCount) {
+      const firstEmpty = pbPhotos.slice(0, activeCount).findIndex((p) => !p);
+      pbSelectedIndex = firstEmpty !== -1 ? firstEmpty : null;
+    }
+
+    for (let i = 0; i < activeCount; i++) {
       const photo = pbPhotos[i];
       const isSelected = pbSelectedIndex === i;
       const numLabel = String(i + 1).padStart(2, "0");
@@ -4215,11 +4475,14 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       const row = document.createElement("div");
       row.className = "pb-frame-row";
 
-      // Rel kiri: OursMemories
-      const railLeft = document.createElement("div");
-      railLeft.className = "pb-rail pb-rail--left";
-      railLeft.setAttribute("aria-hidden", "true");
-      railLeft.innerHTML = `<span class="pb-rail-text">OursMemories</span>`;
+      if (pbTemplate === "classic4") {
+        // Rel kiri: OursMemories
+        const railLeft = document.createElement("div");
+        railLeft.className = "pb-rail pb-rail--left";
+        railLeft.setAttribute("aria-hidden", "true");
+        railLeft.innerHTML = `<span class="pb-rail-text">OursMemories</span>`;
+        row.appendChild(railLeft);
+      }
 
       const frame = document.createElement("div");
       frame.className = "pb-frame";
@@ -4253,10 +4516,12 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         img.className = "pb-frame-img";
         frame.appendChild(img);
 
-        const badge = document.createElement("span");
-        badge.className = "pb-frame-badge";
-        badge.textContent = numLabel;
-        frame.appendChild(badge);
+        if (pbTemplate === "classic4") {
+          const badge = document.createElement("span");
+          badge.className = "pb-frame-badge";
+          badge.textContent = numLabel;
+          frame.appendChild(badge);
+        }
 
         const actions = document.createElement("div");
         actions.className = "pb-frame-actions";
@@ -4282,13 +4547,16 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
           e.stopPropagation();
           const oldUrl = pbPhotos[i];
           frame.classList.add("is-clearing");
-          setTimeout(() => {
-            pbPhotos[i] = null;
-            pbSelectedIndex = i;
-            pbShutterBtn.classList.remove("is-highlighted");
-            renderPbFrames();
-            showPbUndoToast(i, oldUrl);
-          }, prefersReducedMotion ? 50 : 200);
+          setTimeout(
+            () => {
+              pbPhotos[i] = null;
+              pbSelectedIndex = i;
+              pbShutterBtn.classList.remove("is-highlighted");
+              renderPbFrames();
+              showPbUndoToast(i, oldUrl);
+            },
+            prefersReducedMotion ? 50 : 200,
+          );
         });
 
         actions.appendChild(retakeBtn);
@@ -4301,15 +4569,29 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         frame.appendChild(num);
       }
 
-      // Rel kanan: nomor bingkai + segitiga film ◀
-      const railRight = document.createElement("div");
-      railRight.className = "pb-rail pb-rail--right";
-      railRight.setAttribute("aria-hidden", "true");
-      railRight.innerHTML = `<span class="pb-rail-tri">◀</span><span class="pb-rail-num">${i + 1}</span>`;
-
-      row.appendChild(railLeft);
       row.appendChild(frame);
-      row.appendChild(railRight);
+
+      if (pbTemplate === "classic4") {
+        // Rel kanan: nomor bingkai + segitiga film ◀
+        const railRight = document.createElement("div");
+        railRight.className = "pb-rail pb-rail--right";
+        railRight.setAttribute("aria-hidden", "true");
+        railRight.innerHTML = `<span class="pb-rail-tri">◀</span><span class="pb-rail-num">${i + 1}</span>`;
+        row.appendChild(railRight);
+      } else if (pbTemplate === "varsity3") {
+        if (i === 0) {
+          row.insertAdjacentHTML(
+            "beforeend",
+            `<span class="pb-varsity-sticker pb-varsity-sticker--1" aria-hidden="true">#1</span>`,
+          );
+        } else if (i === 1) {
+          row.insertAdjacentHTML(
+            "beforeend",
+            `<span class="pb-varsity-sticker pb-varsity-sticker--2" aria-hidden="true">!!</span>`,
+          );
+        }
+      }
+
       pbFramesEl.appendChild(row);
     }
 
@@ -4334,8 +4616,39 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
     });
   }
 
+  function applyPbLoveColor(colorObj) {
+    pbLoveColor = colorObj;
+    if (pbStripPaper) {
+      pbStripPaper.setAttribute("data-pb-love-color", colorObj.id);
+    }
+    pbColorsEl.querySelectorAll(".pb-color-chip").forEach((chip) => {
+      const active = chip.dataset.colorId === colorObj.id;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   function renderPbColorChips() {
     pbColorsEl.innerHTML = "";
+    if (pbTemplate === "love3") {
+      PB_LOVE_COLORS.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pb-color-chip";
+        btn.dataset.colorId = c.id;
+        btn.style.background = c.chipBg;
+        btn.setAttribute("aria-label", `Warna Apple strip ${c.nama}`);
+        btn.addEventListener("click", () => applyPbLoveColor(c));
+        pbColorsEl.appendChild(btn);
+      });
+      pbColorsEl.querySelectorAll(".pb-color-chip").forEach((chip) => {
+        const active = chip.dataset.colorId === pbLoveColor.id;
+        chip.classList.toggle("is-active", active);
+        chip.setAttribute("aria-pressed", String(active));
+      });
+      return;
+    }
+
     PB_WARNA_STRIP.forEach((c) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -4359,119 +4672,381 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   }
 
   async function savePhotoboothStrip() {
-    const filledPhotos = pbPhotos.filter(Boolean);
+    const activeCount = getActivePbCount();
+    const filledPhotos = pbPhotos.slice(0, activeCount).filter(Boolean);
     if (filledPhotos.length === 0) {
       showPanelToast("Ambil minimal satu foto dulu ya 🤍");
       return;
     }
 
     const stripWidth = 800;
-    const railW = 64;
-    const padTop = 96;
-    const gap = 24;
-    const frameW = stripWidth - railW * 2;
-    const frameH = Math.round(frameW * (3 / 4));
-    const footerH = 108;
-    const stripHeight =
-      padTop +
-      filledPhotos.length * frameH +
-      Math.max(0, filledPhotos.length - 1) * gap +
-      footerH;
-
+    const loadedImgs = await Promise.all(
+      filledPhotos.map(loadImageFromDataUrl),
+    );
     const canvas = document.createElement("canvas");
     canvas.width = stripWidth;
-    canvas.height = stripHeight;
-    const ctx = canvas.getContext("2d");
+    let ctx;
 
-    // Kertas strip
-    ctx.fillStyle = pbActiveColor.bg;
-    ctx.fillRect(0, 0, stripWidth, stripHeight);
+    if (pbTemplate === "classic4") {
+      const railW = 64;
+      const padTop = 96;
+      const gap = 24;
+      const frameW = stripWidth - railW * 2;
+      const frameH = Math.round(frameW * (3 / 4));
+      const footerH = 108;
+      const stripHeight =
+        padTop +
+        filledPhotos.length * frameH +
+        Math.max(0, filledPhotos.length - 1) * gap +
+        footerH;
 
-    // Tekstur titik-titik halus seperti kertas photobooth
-    ctx.fillStyle = pbActiveColor.dot;
-    for (let dy = 12; dy < stripHeight; dy += 20) {
-      for (let dx = 12; dx < stripWidth; dx += 20) {
-        ctx.fillRect(dx, dy, 2, 2);
+      canvas.height = stripHeight;
+      ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = pbActiveColor.bg;
+      ctx.fillRect(0, 0, stripWidth, stripHeight);
+
+      ctx.fillStyle = pbActiveColor.dot;
+      for (let dy = 12; dy < stripHeight; dy += 20) {
+        for (let dx = 12; dx < stripWidth; dx += 20) {
+          ctx.fillRect(dx, dy, 2, 2);
+        }
       }
-    }
 
-    // Border tipis kertas
-    ctx.strokeStyle = pbActiveColor.border;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, stripWidth - 4, stripHeight - 4);
+      ctx.strokeStyle = pbActiveColor.border;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, stripWidth - 4, stripHeight - 4);
 
-    // Header atas: "22 . 10" di kiri + titik aksen di kanan
-    ctx.fillStyle = pbActiveColor.accent;
-    ctx.font = '700 24px "Space Mono", monospace';
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText("22 . 10", railW, 50);
+      ctx.fillStyle = pbActiveColor.accent;
+      ctx.font = '700 24px "Space Mono", monospace';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("22 . 10", railW, 50);
 
-    ctx.beginPath();
-    ctx.arc(stripWidth - railW - 8, 50, 8, 0, Math.PI * 2);
-    ctx.fill();
+      ctx.beginPath();
+      ctx.arc(stripWidth - railW - 8, 50, 8, 0, Math.PI * 2);
+      ctx.fill();
 
-    // Gambar tiap foto terisi secara vertikal + detail rel film kiri & kanan
-    const loadedImgs = await Promise.all(filledPhotos.map(loadImageFromDataUrl));
-    loadedImgs.forEach((img, idx) => {
-      const y = padTop + idx * (frameH + gap);
-      const centerY = y + frameH / 2;
-      const numLabel = String(idx + 1).padStart(2, "0");
+      loadedImgs.forEach((img, idx) => {
+        const y = padTop + idx * (frameH + gap);
+        const centerY = y + frameH / 2;
+        const numLabel = String(idx + 1).padStart(2, "0");
 
-      // Foto
-      ctx.drawImage(img, railW, y, frameW, frameH);
+        ctx.drawImage(img, railW, y, frameW, frameH);
 
-      // Lencana nomor kecil 01..04 di pojok kanan atas foto
+        ctx.save();
+        ctx.fillStyle = "rgba(24, 18, 20, 0.56)";
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") {
+          ctx.roundRect(railW + frameW - 64, y + 14, 50, 28, 6);
+        } else {
+          ctx.rect(railW + frameW - 64, y + 14, 50, 28);
+        }
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(numLabel, railW + frameW - 39, y + 29);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(railW / 2, centerY);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = pbActiveColor.accent;
+        ctx.font = '700 18px "Space Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("OursMemories", 0, 0);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(stripWidth - railW / 2, centerY);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = pbActiveColor.accent;
+        ctx.font = '700 18px "Space Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`◀  ${idx + 1}`, 0, 0);
+        ctx.restore();
+      });
+
+      const footerTop =
+        padTop +
+        filledPhotos.length * frameH +
+        Math.max(0, filledPhotos.length - 1) * gap;
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = pbActiveColor.accent;
+      ctx.font = '700 36px "Plus Jakarta Sans", "Inter", sans-serif';
+      ctx.fillText(
+        "Okarin Photobooth",
+        stripWidth / 2,
+        footerTop + footerH / 2,
+      );
+    } else if (pbTemplate === "love3") {
+      const padOuterX = 46;
+      const padOuterTop = 58;
+      const padInner = 28;
+      const gap = 22;
+      const frameW = stripWidth - (padOuterX + padInner) * 2;
+      const frameH = Math.round(frameW * (3 / 4));
+      const playerH = 330;
+      const shellH =
+        padInner +
+        filledPhotos.length * frameH +
+        Math.max(0, filledPhotos.length - 1) * gap +
+        playerH;
+      const stripHeight = padOuterTop + shellH + 86;
+      canvas.height = stripHeight;
+      ctx = canvas.getContext("2d");
+
+      // Latar belakang gradien sesuai pilihan warna Apple Music
+      const bgGrad = ctx.createLinearGradient(
+        0,
+        0,
+        stripWidth * 0.4,
+        stripHeight,
+      );
+      bgGrad.addColorStop(0, pbLoveColor.stops[0]);
+      bgGrad.addColorStop(0.58, pbLoveColor.stops[1]);
+      bgGrad.addColorStop(1, pbLoveColor.stops[2]);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, stripWidth, stripHeight);
+
+      if (pbLoveColor.id === "aurora") {
+        const blobs = [
+          {
+            x: stripWidth * 0.2,
+            y: stripHeight * 0.14,
+            r: 340,
+            color: "rgba(255, 112, 166, 0.45)",
+          },
+          {
+            x: stripWidth * 0.85,
+            y: stripHeight * 0.22,
+            r: 340,
+            color: "rgba(92, 200, 255, 0.45)",
+          },
+          {
+            x: stripWidth * 0.2,
+            y: stripHeight * 0.82,
+            r: 360,
+            color: "rgba(255, 190, 95, 0.36)",
+          },
+          {
+            x: stripWidth * 0.82,
+            y: stripHeight * 0.88,
+            r: 360,
+            color: "rgba(86, 227, 173, 0.45)",
+          },
+        ];
+        blobs.forEach((b) => {
+          const rg = ctx.createRadialGradient(b.x, b.y, 10, b.x, b.y, b.r);
+          rg.addColorStop(0, b.color);
+          rg.addColorStop(1, "rgba(27,27,34,0)");
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, 0, stripWidth, stripHeight);
+        });
+      }
+
+      // Kartu kaca (frosted glass shell)
+      const shellX = padOuterX;
+      const shellY = padOuterTop;
+      const shellW = stripWidth - padOuterX * 2;
       ctx.save();
-      ctx.fillStyle = "rgba(24, 18, 20, 0.56)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+      ctx.lineWidth = 3;
       ctx.beginPath();
       if (typeof ctx.roundRect === "function") {
-        ctx.roundRect(railW + frameW - 64, y + 14, 50, 28, 6);
+        ctx.roundRect(shellX, shellY, shellW, shellH, 42);
       } else {
-        ctx.rect(railW + frameW - 64, y + 14, 50, 28);
+        ctx.rect(shellX, shellY, shellW, shellH);
       }
       ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      const photoX = shellX + padInner;
+      loadedImgs.forEach((img, idx) => {
+        const py = shellY + padInner + idx * (frameH + gap);
+        ctx.save();
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") {
+          ctx.roundRect(photoX, py, frameW, frameH, 24);
+        } else {
+          ctx.rect(photoX, py, frameW, frameH);
+        }
+        ctx.clip();
+        ctx.drawImage(img, photoX, py, frameW, frameH);
+        ctx.restore();
+      });
+
+      // Apple Music Now Playing Footer
+      const ft =
+        shellY +
+        padInner +
+        filledPhotos.length * frameH +
+        Math.max(0, filledPhotos.length - 1) * gap;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
+      ctx.font = '500 20px "Inter", sans-serif';
+      ctx.fillText("iPhone", photoX, ft + 40);
+      ctx.textAlign = "right";
+      ctx.fillText("♡", photoX + frameW, ft + 40);
+
+      ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
-      ctx.font = '700 16px "Space Mono", monospace';
+      ctx.font = '700 34px "Plus Jakarta Sans", "Inter", sans-serif';
+      ctx.fillText("Your Love", photoX, ft + 90);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.74)";
+      ctx.font = '400 24px "Plus Jakarta Sans", "Inter", sans-serif';
+      ctx.fillText("Wah Okaa & Tugek", photoX, ft + 124);
+
+      // Progress bar & timestamps
+      ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
+      ctx.fillRect(photoX, ft + 154, frameW, 8);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+      ctx.fillRect(photoX, ft + 154, Math.round(frameW * 0.34), 8);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+      ctx.font = '500 18px "Inter", sans-serif';
+      ctx.textAlign = "left";
+      ctx.fillText("0:50", photoX, ft + 186);
+      ctx.textAlign = "right";
+      ctx.fillText("-2:14", photoX + frameW, ft + 186);
+
+      // Transport controls
+      ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(numLabel, railW + frameW - 39, y + 29);
-      ctx.restore();
+      ctx.font = '700 38px "Inter", sans-serif';
+      ctx.fillText("⏮      ❚❚      ⏭", stripWidth / 2, ft + 240);
 
-      // Rel Kiri: teks vertikal "OursMemories"
-      ctx.save();
-      ctx.translate(railW / 2, centerY);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = pbActiveColor.accent;
-      ctx.font = '700 18px "Space Mono", monospace';
+      // Volume slider
+      ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+      ctx.font = "20px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("🔈", photoX, ft + 294);
+      ctx.textAlign = "right";
+      ctx.fillText("🔊", photoX + frameW, ft + 294);
+      const volX = photoX + 42;
+      const volW = frameW - 84;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.fillRect(volX, ft + 286, volW, 6);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(volX, ft + 286, Math.round(volW * 0.68), 6);
+      ctx.beginPath();
+      ctx.arc(volX + Math.round(volW * 0.68), ft + 289, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Watermark
       ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("OursMemories", 0, 0);
-      ctx.restore();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
+      ctx.font = '500 20px "Inter", sans-serif';
+      ctx.fillText("okarin photobooth", stripWidth / 2, shellY + shellH + 50);
+    } else if (pbTemplate === "varsity3") {
+      const padX = 58;
+      const padTop = 76;
+      const gap = 28;
+      const frameW = stripWidth - padX * 2;
+      const frameH = Math.round(frameW * (3 / 4));
+      const footerH = 220;
+      const stripHeight =
+        padTop +
+        filledPhotos.length * frameH +
+        Math.max(0, filledPhotos.length - 1) * gap +
+        footerH;
+      canvas.height = stripHeight;
+      ctx = canvas.getContext("2d");
 
-      // Rel Kanan: segitiga film + nomor frame vertikal
-      ctx.save();
-      ctx.translate(stripWidth - railW / 2, centerY);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = pbActiveColor.accent;
-      ctx.font = '700 18px "Space Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`◀  ${idx + 1}`, 0, 0);
-      ctx.restore();
-    });
+      ctx.fillStyle = "#1e436e";
+      ctx.fillRect(0, 0, stripWidth, stripHeight);
+      ctx.fillStyle = "rgba(255,255,255,0.035)";
+      for (let sx = 0; sx < stripWidth; sx += 24) {
+        ctx.fillRect(sx, 0, 2, stripHeight);
+      }
 
-    // Footer: "Okarin Photobooth"
-    const footerTop =
-      padTop +
-      filledPhotos.length * frameH +
-      Math.max(0, filledPhotos.length - 1) * gap;
+      // Garis varsity atas
+      ctx.fillStyle = "rgba(10,22,38,0.45)";
+      for (let l = 0; l < 4; l++) {
+        ctx.fillRect(180, 24 + l * 10, stripWidth - 360, 4);
+      }
 
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = pbActiveColor.accent;
-    ctx.font = '700 36px "Plus Jakarta Sans", "Inter", sans-serif';
-    ctx.fillText("Okarin Photobooth", stripWidth / 2, footerTop + footerH / 2);
+      loadedImgs.forEach((img, idx) => {
+        const y = padTop + idx * (frameH + gap);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(padX - 10, y - 10, frameW + 20, frameH + 20);
+        ctx.drawImage(img, padX, y, frameW, frameH);
+      });
+
+      const ft =
+        padTop +
+        filledPhotos.length * frameH +
+        Math.max(0, filledPhotos.length - 1) * gap;
+      ctx.fillStyle = "rgba(10,22,38,0.45)";
+      for (let l = 0; l < 4; l++) {
+        ctx.fillRect(180, ft + 28 + l * 10, stripWidth - 360, 4);
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "left";
+      ctx.font = '800 88px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("1", padX, ft + 158);
+      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("OKARIN", padX + 58, ft + 124);
+      ctx.fillText("COURT", padX + 58, ft + 158);
+      ctx.font = '400 18px "Space Mono", monospace';
+      ctx.fillText("VARSITY EDITION • 2026", padX + 58, ft + 188);
+      ctx.textAlign = "right";
+      ctx.font = "56px sans-serif";
+      ctx.fillText("🏀", stripWidth - padX, ft + 158);
+    } else if (pbTemplate === "pixel3") {
+      const tplImg = await loadImageFromDataUrl("assets/strip-16bit.png");
+      const outW = 818;
+      const outH = 2048;
+      canvas.width = outW;
+      canvas.height = outH;
+      ctx = canvas.getContext("2d");
+
+      // Slot foto sesuai koordinat persis pada assets/strip-16bit.png (409x1024 * 2)
+      const slots = [
+        { x: 96, y: 144, w: 628, h: 464 },
+        { x: 96, y: 640, w: 628, h: 466 },
+        { x: 96, y: 1138, w: 628, h: 464 },
+      ];
+
+      slots.forEach((slot, idx) => {
+        const photoUrl = pbPhotos[idx];
+        if (!photoUrl) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
+          return;
+        }
+        const img = filledPhotos.includes(photoUrl)
+          ? loadedImgs[filledPhotos.indexOf(photoUrl)]
+          : null;
+        if (img) {
+          // Cover crop agar pas di slot tanpa gepeng
+          const imgRatio = img.width / img.height;
+          const slotRatio = slot.w / slot.h;
+          let sx = 0,
+            sy = 0,
+            sw = img.width,
+            sh = img.height;
+          if (imgRatio > slotRatio) {
+            sw = img.height * slotRatio;
+            sx = (img.width - sw) / 2;
+          } else {
+            sh = img.width / slotRatio;
+            sy = (img.height - sh) / 2;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, slot.x, slot.y, slot.w, slot.h);
+        }
+      });
+
+      // Gambar template PNG asli tepat di atas foto
+      ctx.drawImage(tplImg, 0, 0, outW, outH);
+    }
 
     const fileName = `photobooth-${formatIsoDate(new Date())}.png`;
 
@@ -4479,7 +5054,10 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       if (!blob) return;
 
       // 1. Coba Web Share API dengan File (ideal untuk iOS Safari)
-      if (typeof navigator.canShare === "function" && typeof navigator.share === "function") {
+      if (
+        typeof navigator.canShare === "function" &&
+        typeof navigator.share === "function"
+      ) {
         try {
           const file = new File([blob], fileName, { type: "image/png" });
           if (navigator.canShare({ files: [file] })) {
@@ -4555,6 +5133,18 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
           }
         };
         reader.readAsDataURL(file);
+      });
+
+      // Template chips (4 Strip Utama vs 3 Strip variasi)
+      document.querySelectorAll("[data-pb-template]").forEach((btn) => {
+        if (btn.id === "pb-strip-paper") return;
+        btn.addEventListener("click", () => {
+          pbTemplate = btn.dataset.pbTemplate;
+          document.querySelectorAll("button[data-pb-template]").forEach((b) => {
+            b.classList.toggle("is-active", b === btn);
+          });
+          renderPbFrames();
+        });
       });
 
       // Timer chips
@@ -4681,7 +5271,9 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
         return;
       }
       const parsed = JSON.parse(raw);
-      pesanHistory = Array.isArray(parsed) ? parsed.slice(0, PESAN_MAX_HISTORY) : [];
+      pesanHistory = Array.isArray(parsed)
+        ? parsed.slice(0, PESAN_MAX_HISTORY)
+        : [];
     } catch (_) {
       pesanHistory = [];
     }
@@ -5031,9 +5623,7 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
             window.innerHeight - window.visualViewport.height,
           );
           pesanInnerEl.style.paddingBottom =
-            kbHeight > 80
-              ? `${kbHeight + 24}px`
-              : "";
+            kbHeight > 80 ? `${kbHeight + 24}px` : "";
         });
       }
 
@@ -5149,8 +5739,18 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   function formatUtcIndonesianDate(utcMs) {
     const dt = new Date(utcMs);
     const bulan = [
-      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-      "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember",
     ];
     return `${dt.getUTCDate()} ${bulan[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
   }
@@ -5337,7 +5937,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   if (hariCard) {
     hariCard.addEventListener("click", openHariSheet);
   }
-  if (hariSheetBackdrop) hariSheetBackdrop.addEventListener("click", closeHariSheet);
+  if (hariSheetBackdrop)
+    hariSheetBackdrop.addEventListener("click", closeHariSheet);
   if (hariSheetClose) hariSheetClose.addEventListener("click", closeHariSheet);
   if (hariSheetDone) hariSheetDone.addEventListener("click", closeHariSheet);
 
@@ -5350,30 +5951,30 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   // --- Mode Development: lompat langsung ke layar tertentu ---
   // Pakai: http://127.0.0.1:5500/?step=gallery  (pin | envelope | letter | gallery)
   function devJumpTo(name) {
-  if (!SCREENS[name]) return;
+    if (!SCREENS[name]) return;
 
-  // Matikan semua layar, aktifkan layar target
-  Object.entries(SCREENS).forEach(([key, cfg]) => {
-    if (!cfg.el) return;
-    const isTarget = key === name;
-    cfg.el.classList.toggle("screen--active", isTarget);
-    cfg.el.classList.remove("screen--leaving");
-    cfg.el.setAttribute("aria-hidden", String(!isTarget));
-  });
-  currentScreen = name;
+    // Matikan semua layar, aktifkan layar target
+    Object.entries(SCREENS).forEach(([key, cfg]) => {
+      if (!cfg.el) return;
+      const isTarget = key === name;
+      cfg.el.classList.toggle("screen--active", isTarget);
+      cfg.el.classList.remove("screen--leaving");
+      cfg.el.setAttribute("aria-hidden", String(!isTarget));
+    });
+    currentScreen = name;
 
-  // Layar setelah surat dianggap sudah "terbuka"
-  if (!["pin", "envelope", "letter"].includes(name)) {
-    panelUnlocked = true;
-    history.replaceState({ screen: name }, "", `#${name}`);
-    history.pushState({ screen: name, guard: true }, "", `#${name}`);
+    // Layar setelah surat dianggap sudah "terbuka"
+    if (!["pin", "envelope", "letter"].includes(name)) {
+      panelUnlocked = true;
+      history.replaceState({ screen: name }, "", `#${name}`);
+      history.pushState({ screen: name, guard: true }, "", `#${name}`);
+    }
+
+    // Jalankan inisialisasi layar (membangun galeri, game, dll.)
+    if (typeof SCREENS[name].onEnter === "function") {
+      SCREENS[name].onEnter();
+    }
   }
-
-  // Jalankan inisialisasi layar (membangun galeri, game, dll.)
-  if (typeof SCREENS[name].onEnter === "function") {
-    SCREENS[name].onEnter();
-  }
-}
 
   // --- Inisialisasi ---
   applyConfigTexts();
