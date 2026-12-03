@@ -191,6 +191,7 @@ input {
   inset: 0;
   width: 100%;
   height: 100dvh;
+  contain: layout style;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1057,6 +1058,8 @@ input {
 
 .polaroid-item {
   list-style: none;
+  content-visibility: auto;
+  contain-intrinsic-size: 240px;
   opacity: 0;
   transform: translate3d(0, 18px, 0);
   transition:
@@ -3670,6 +3673,11 @@ input {
   padding: 0 22px 2px;
 }
 
+.pb-strip-top[hidden],
+.pb-strip-footer[hidden] {
+  display: none !important;
+}
+
 .pb-strip-code {
   font-family: "Space Mono", ui-monospace, monospace;
   font-size: 0.78rem;
@@ -4277,6 +4285,171 @@ input {
   pointer-events: none;
   z-index: 3;
   filter: drop-shadow(0 10px 24px rgba(15, 22, 36, 0.25));
+}
+
+/* 4. 3 Strip: Pixel Diary (Gen-Z Notebook + Couple Pixel Sticker) */
+.pb-strip-paper[data-pb-template="diary3"] {
+  position: relative;
+  background-color: #eef6fc;
+  background-image:
+    linear-gradient(rgba(75, 110, 138, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 110, 138, 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 2px solid #c5dcf0;
+  border-radius: 16px;
+  padding: 14px 14px 16px;
+  gap: 10px;
+  box-shadow: 0 12px 28px rgba(75, 110, 138, 0.16);
+  overflow: visible;
+}
+
+.pb-diary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.pb-diary-pill {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #2f4b66;
+  background: #fff4b8;
+  border: 1.5px solid #e6d47a;
+  padding: 3px 10px;
+  border-radius: 999px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 6px rgba(47, 75, 102, 0.1);
+}
+
+.pb-diary-pov {
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4b6e8a;
+  background: #ffffff;
+  border: 1px solid #c5dcf0;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pb-strip-paper[data-pb-template="diary3"] .pb-frames {
+  gap: 10px;
+}
+
+.pb-strip-paper[data-pb-template="diary3"] .pb-frame-row {
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+}
+
+.pb-strip-paper[data-pb-template="diary3"] .pb-frame {
+  border-radius: 14px;
+  border: 3px solid #ffffff;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 12px rgba(75, 110, 138, 0.12);
+}
+
+.pb-strip-paper[data-pb-template="diary3"] .pb-frame.is-selected {
+  border: 3px dashed #4b6e8a;
+}
+
+.pb-strip-paper[data-pb-template="diary3"] .pb-frame-num {
+  color: #7fa8c9;
+}
+
+.pb-diary-tape {
+  position: absolute;
+  top: -7px;
+  left: 14px;
+  width: 44px;
+  height: 14px;
+  background: rgba(255, 236, 158, 0.85);
+  border: 1px solid rgba(214, 190, 96, 0.4);
+  transform: rotate(-8deg);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pb-diary-tag {
+  position: absolute;
+  bottom: -6px;
+  left: 10px;
+  z-index: 4;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #4b6e8a;
+  padding: 2px 8px;
+  border-radius: 999px;
+  transform: rotate(-2deg);
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(47, 75, 102, 0.22);
+}
+
+.pb-diary-footer {
+  position: relative;
+  width: 100%;
+  min-height: 92px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+
+.pb-diary-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  max-width: 58%;
+  padding-bottom: 4px;
+}
+
+.pb-diary-heading {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1e2c3a;
+}
+
+.pb-diary-sub {
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  color: #4b6e8a;
+}
+
+.pb-diary-badge {
+  margin-top: 3px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #4b6e8a;
+  background: #ffffff;
+  border: 1px solid #b9d5e8;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pb-diary-couple {
+  position: absolute;
+  right: -12px;
+  bottom: -16px;
+  width: 126px;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 6;
+  filter:
+    drop-shadow(1.5px 0 0 #ffffff)
+    drop-shadow(-1.5px 0 0 #ffffff)
+    drop-shadow(0 1.5px 0 #ffffff)
+    drop-shadow(0 -1.5px 0 #ffffff)
+    drop-shadow(0 6px 14px rgba(30, 44, 58, 0.24));
 }
 
 .pb-color-chip {

@@ -4034,7 +4034,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   let pbPhotos = Array(PB_JUMLAH).fill(null);
   let pbActiveColor = PB_WARNA_STRIP[0];
   let pbLoveColor = PB_LOVE_COLORS[0];
-  let pbTemplate = "classic4"; // 'classic4' (utama) | 'love3' | 'varsity3' | 'pixel3'
+  let pbTemplate = "classic4"; // 'classic4' (utama) | 'love3' | 'varsity3' | 'pixel3' | 'diary3'
+  let pbColorsRenderedFor = null;
   let pbIsCapturing = false;
   let pbCountdownTimer = null;
   let pbUndoSnapshot = null;
@@ -4453,8 +4454,30 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
       `;
     } else if (pbTemplate === "pixel3") {
       pbStripTop.hidden = true;
+      pbStripTop.className = "pb-strip-top";
+      pbStripTop.innerHTML = "";
       pbStripFooter.className = "pb-strip-footer";
       pbStripFooter.innerHTML = `<img src="assets/strip-16bit.png" class="pb-pixel-overlay" alt="" aria-hidden="true" />`;
+    } else if (pbTemplate === "diary3") {
+      pbStripTop.hidden = false;
+      pbStripTop.className = "pb-strip-top";
+      pbStripTop.innerHTML = `
+        <div class="pb-diary-top">
+          <span class="pb-diary-pill">★ OKA &amp; TUGEK</span>
+          <span class="pb-diary-pov">POV: US ♥</span>
+        </div>
+      `;
+      pbStripFooter.className = "pb-strip-footer";
+      pbStripFooter.innerHTML = `
+        <div class="pb-diary-footer">
+          <div class="pb-diary-copy">
+            <span class="pb-diary-heading">our core memory</span>
+            <span class="pb-diary-sub">okarin photobooth · '26</span>
+            <span class="pb-diary-badge">♥ saved forever</span>
+          </div>
+          <img src="assets/couple-pixel.png" class="pb-diary-couple" alt="" aria-hidden="true" />
+        </div>
+      `;
     }
   }
 
@@ -4590,6 +4613,18 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
             `<span class="pb-varsity-sticker pb-varsity-sticker--2" aria-hidden="true">!!</span>`,
           );
         }
+      } else if (pbTemplate === "diary3") {
+        if (i === 0) {
+          row.insertAdjacentHTML(
+            "beforeend",
+            `<span class="pb-diary-tape" aria-hidden="true"></span>`,
+          );
+        } else if (i === 1) {
+          row.insertAdjacentHTML(
+            "beforeend",
+            `<span class="pb-diary-tag" aria-hidden="true">good vibes ✦</span>`,
+          );
+        }
       }
 
       pbFramesEl.appendChild(row);
@@ -4629,6 +4664,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
   }
 
   function renderPbColorChips() {
+    if (pbColorsRenderedFor === pbTemplate) return;
+    pbColorsRenderedFor = pbTemplate;
     pbColorsEl.innerHTML = "";
     if (pbTemplate === "love3") {
       PB_LOVE_COLORS.forEach((c) => {
@@ -5046,6 +5083,150 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
       // Gambar template PNG asli tepat di atas foto
       ctx.drawImage(tplImg, 0, 0, outW, outH);
+    } else if (pbTemplate === "diary3") {
+      const coupleImg = await loadImageFromDataUrl("assets/couple-pixel.png").catch(() => null);
+      const padX = 52;
+      const padTop = 94;
+      const gap = 26;
+      const frameW = stripWidth - padX * 2;
+      const frameH = Math.round(frameW * (3 / 4));
+      const footerH = 260;
+      const stripHeight = padTop + filledPhotos.length * frameH + Math.max(0, filledPhotos.length - 1) * gap + footerH;
+      canvas.height = stripHeight;
+      ctx = canvas.getContext("2d");
+
+      // Kertas notebook pastel biru lembut
+      ctx.fillStyle = "#eef6fc";
+      ctx.fillRect(0, 0, stripWidth, stripHeight);
+      ctx.strokeStyle = "rgba(75, 110, 138, 0.08)";
+      ctx.lineWidth = 2;
+      for (let gx = 0; gx < stripWidth; gx += 32) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, stripHeight); ctx.stroke();
+      }
+      for (let gy = 0; gy < stripHeight; gy += 32) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(stripWidth, gy); ctx.stroke();
+      }
+      ctx.strokeStyle = "#c5dcf0";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, stripWidth - 6, stripHeight - 6);
+
+      // Header pil butter-yellow & POV badge
+      ctx.save();
+      ctx.translate(padX + 145, 48);
+      ctx.rotate(-0.025);
+      ctx.fillStyle = "#fff4b8";
+      ctx.strokeStyle = "#e6d47a";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(-145, -22, 290, 44, 22);
+      else ctx.rect(-145, -22, 290, 44);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#2f4b66";
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("★ OKA & TUGEK", 0, 1);
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#c5dcf0";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(stripWidth - padX - 138, 28, 138, 40, 20);
+      else ctx.rect(stripWidth - padX - 138, 28, 138, 40);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#4b6e8a";
+      ctx.font = '700 18px "Space Mono", monospace';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("POV: US ♥", stripWidth - padX - 69, 49);
+      ctx.restore();
+
+      // Foto dengan bingkai putih tebal membulat
+      loadedImgs.forEach((img, idx) => {
+        const y = padTop + idx * (frameH + gap);
+        ctx.save();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") ctx.roundRect(padX - 8, y - 8, frameW + 16, frameH + 16, 30);
+        else ctx.rect(padX - 8, y - 8, frameW + 16, frameH + 16);
+        ctx.fill();
+
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") ctx.roundRect(padX, y, frameW, frameH, 24);
+        else ctx.rect(padX, y, frameW, frameH);
+        ctx.clip();
+        ctx.drawImage(img, padX, y, frameW, frameH);
+        ctx.restore();
+
+        // Washi tape di foto 1 & badge good vibes di foto 2
+        if (idx === 0) {
+          ctx.save();
+          ctx.translate(padX + 68, y - 4);
+          ctx.rotate(-0.14);
+          ctx.fillStyle = "rgba(255, 236, 158, 0.88)";
+          ctx.fillRect(-52, -16, 104, 32);
+          ctx.restore();
+        } else if (idx === 1) {
+          ctx.save();
+          ctx.translate(padX + 86, y + frameH - 4);
+          ctx.rotate(-0.035);
+          ctx.fillStyle = "#4b6e8a";
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") ctx.roundRect(-80, -18, 160, 36, 18);
+          else ctx.rect(-80, -18, 160, 36);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '700 17px "Space Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("good vibes ✦", 0, 1);
+          ctx.restore();
+        }
+      });
+
+      const ft = padTop + filledPhotos.length * frameH + Math.max(0, filledPhotos.length - 1) * gap;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#1e2c3a";
+      ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("our core memory", padX, ft + 96);
+      ctx.fillStyle = "#4b6e8a";
+      ctx.font = '400 20px "Space Mono", monospace';
+      ctx.fillText("okarin photobooth · '26", padX, ft + 132);
+
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#b9d5e8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(padX, ft + 156, 210, 42, 21);
+      else ctx.rect(padX, ft + 156, 210, 42);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#4b6e8a";
+      ctx.font = '700 18px "Space Mono", monospace';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("♥ saved forever", padX + 105, ft + 178);
+      ctx.restore();
+
+      // Karakter couple pixel di kanan bawah
+      if (coupleImg) {
+        const cW = 300;
+        const cH = Math.round(cW * (coupleImg.height / coupleImg.width));
+        const cx = stripWidth - cW - 12;
+        const cy = stripHeight - cH;
+        ctx.save();
+        ctx.shadowColor = "rgba(30, 44, 58, 0.22)";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 6;
+        ctx.drawImage(coupleImg, cx, cy, cW, cH);
+        ctx.restore();
+      }
     }
 
     const fileName = `photobooth-${formatIsoDate(new Date())}.png`;
@@ -5074,6 +5255,8 @@ const HARI_MILESTONE = [30, 50, 100, 150, 200, 300, 365, 500, 730, 1000];
 
       // 2. Fallback: tampilkan overlay <img> + tautan unduh
       const dataUrl = canvas.toDataURL("image/png");
+      canvas.width = 0;
+      canvas.height = 0;
       pbSaveImg.src = dataUrl;
       pbDownloadLink.href = dataUrl;
       pbDownloadLink.download = fileName;
